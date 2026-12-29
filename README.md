@@ -78,3 +78,7 @@ dotnet test    # the live oCIS tests are skipped unless Ocis__BaseUrl is set
 ## Packages
 
 The SCIM Bridge packages come from nuget.org. Their version is `ScimBridgeVersion` in `Directory.Build.props`.
+
+## License
+
+[MIT](LICENSE)
