@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: read
+
+# The workflow's own token can read the SCIM Bridge packages once each package gives this repository
+# access (package settings > Manage Actions access). Otherwise set the SCIMBRIDGE_FEED_TOKEN secret.
+env:
+  SCIMBRIDGE_FEED_TOKEN: ${{ secrets.SCIMBRIDGE_FEED_TOKEN || secrets.GITHUB_TOKEN }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build -c Release
+      # The live conformance tests are skipped unless Ocis__BaseUrl is set.
+      - run: dotnet test -c Release --no-build
+
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --secret id=feed_token,env=SCIMBRIDGE_FEED_TOKEN -f hosts/ScimBridge.Host.Ocis/Dockerfile -t scim-bridge-ocis .

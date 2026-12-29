@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>ScimBridge.Host.Ocis</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScimBridge.Connectors.Ocis\ScimBridge.Connectors.Ocis.csproj" />
+  </ItemGroup>
+</Project>

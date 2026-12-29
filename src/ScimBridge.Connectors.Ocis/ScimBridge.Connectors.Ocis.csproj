@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Connector for ownCloud Infinite Scale (oCIS) via the LibreGraph API.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ScimBridge.Core" Version="$(ScimBridgeVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ScimBridge.Connectors.Ocis.Tests" />
+  </ItemGroup>
+</Project>

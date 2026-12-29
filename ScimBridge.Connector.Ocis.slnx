@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/hosts/">
+    <Project Path="hosts/ScimBridge.Host.Ocis/ScimBridge.Host.Ocis.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ScimBridge.Connectors.Ocis/ScimBridge.Connectors.Ocis.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScimBridge.Connectors.Ocis.Tests/ScimBridge.Connectors.Ocis.Tests.csproj" />
+  </Folder>
+</Solution>
