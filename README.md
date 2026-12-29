@@ -1,6 +1,6 @@
 # SCIM Bridge oCIS connector
 
-Lets Microsoft Entra ID provision users and groups into ownCloud Infinite Scale (oCIS), through its LibreGraph API. It is built on [SCIM Bridge](https://github.com/iamrobbert/SCIM-Bridge.Core), which handles everything SCIM.
+Lets Microsoft Entra ID provision users and groups into ownCloud Infinite Scale (oCIS), through its LibreGraph API. It is built on [SCIM Bridge](https://github.com/iamrobbert/SCIM-Bridge), which handles everything SCIM.
 
 The connector is tested against a simulated oCIS, not yet against a real one.
 
@@ -51,7 +51,7 @@ The bridge needs an oCIS identity with the Admin role. Pick one with `Ocis__Auth
 | `Ocis__SetRandomPassword` | `true` | New users get an unusable random password; they sign in with OIDC. |
 | `Ocis__GroupMembersPatchLimit` | `20` | Match `GRAPH_GROUP_MEMBERS_PATCH_LIMIT` if you changed it. |
 
-The `Scim__*` settings, including how Entra signs in to the bridge, are in the [configuration reference](https://github.com/iamrobbert/SCIM-Bridge.Core/blob/main/docs/configuration.md). `deploy/.env.example` has a starting point.
+The `Scim__*` settings, including how Entra signs in to the bridge, are in the [configuration reference](https://github.com/iamrobbert/SCIM-Bridge/blob/main/docs/configuration.md). `deploy/.env.example` has a starting point.
 
 ## Run
 
@@ -61,7 +61,7 @@ docker build -f hosts/ScimBridge.Host.Ocis/Dockerfile -t scim-bridge-ocis .
 docker run -p 8080:8080 --env-file deploy/.env scim-bridge-ocis
 ```
 
-Then [connect Entra](https://github.com/iamrobbert/SCIM-Bridge.Core/blob/main/docs/connecting-entra.md) to `https://<host>/scim/v2`.
+Then [connect Entra](https://github.com/iamrobbert/SCIM-Bridge/blob/main/docs/connecting-entra.md) to `https://<host>/scim/v2`.
 
 ## Develop
 
