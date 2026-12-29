@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main, claude/project-thread-n12iwr]
+    branches: [main]
   pull_request:
 
 permissions:
