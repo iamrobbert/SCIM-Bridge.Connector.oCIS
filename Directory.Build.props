@@ -7,7 +7,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <InvariantGlobalization>true</InvariantGlobalization>
     <IsPackable>false</IsPackable>
-    <!-- The version of the SCIM Bridge packages, from the feed in nuget.config. -->
-    <ScimBridgeVersion>0.1.0</ScimBridgeVersion>
+    <!-- The version of the SCIM Bridge packages, from nuget.org. -->
+    <ScimBridgeVersion>0.0.1</ScimBridgeVersion>
   </PropertyGroup>
 </Project>

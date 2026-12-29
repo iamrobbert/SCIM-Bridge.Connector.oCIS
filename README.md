@@ -57,7 +57,7 @@ The `Scim__*` settings, including how Entra signs in to the bridge, are in the [
 
 ```bash
 cp deploy/.env.example deploy/.env   # and fill it in
-docker build --secret id=feed_token,env=SCIMBRIDGE_FEED_TOKEN -f hosts/ScimBridge.Host.Ocis/Dockerfile -t scim-bridge-ocis .
+docker build -f hosts/ScimBridge.Host.Ocis/Dockerfile -t scim-bridge-ocis .
 docker run -p 8080:8080 --env-file deploy/.env scim-bridge-ocis
 ```
 
@@ -77,9 +77,4 @@ dotnet test    # the live oCIS tests are skipped unless Ocis__BaseUrl is set
 
 ## Packages
 
-The SCIM Bridge packages come from the feed in `nuget.config`, GitHub Packages, which needs a token to install:
-
-- **On your machine and for `docker build`:** put a GitHub personal access token (classic) with the `read:packages` scope in the environment variable `SCIMBRIDGE_FEED_TOKEN`.
-- **In GitHub Actions:** give this repository access in the settings of each `ScimBridge.*` package (Manage Actions access), or store such a token as the repository secret `SCIMBRIDGE_FEED_TOKEN`.
-
-The version is `ScimBridgeVersion` in `Directory.Build.props`.
+The SCIM Bridge packages come from nuget.org. Their version is `ScimBridgeVersion` in `Directory.Build.props`.

@@ -7,12 +7,6 @@ on:
 
 permissions:
   contents: read
-  packages: read
-
-# The workflow's own token can read the SCIM Bridge packages once each package gives this repository
-# access (package settings > Manage Actions access). Otherwise set the SCIMBRIDGE_FEED_TOKEN secret.
-env:
-  SCIMBRIDGE_FEED_TOKEN: ${{ secrets.SCIMBRIDGE_FEED_TOKEN || secrets.GITHUB_TOKEN }}
 
 jobs:
   test:
@@ -31,4 +25,4 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v7
-      - run: docker build --secret id=feed_token,env=SCIMBRIDGE_FEED_TOKEN -f hosts/ScimBridge.Host.Ocis/Dockerfile -t scim-bridge-ocis .
+      - run: docker build -f hosts/ScimBridge.Host.Ocis/Dockerfile -t scim-bridge-ocis .
