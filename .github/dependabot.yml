@@ -1,0 +1,30 @@
+# Dependabot opens pull requests for outdated packages; it never merges them itself.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    commit-message:
+      prefix: "build(deps)"
+    schedule:
+      interval: daily
+    groups:
+      # The SCIM Bridge packages share one version, ScimBridgeVersion in Directory.Build.props.
+      scim-bridge:
+        patterns: ["ScimBridge.*"]
+      nuget-minor-and-patch:
+        exclude-patterns: ["ScimBridge.*"]
+        update-types: [minor, patch]
+    ignore:
+      # These follow the .NET version, so their major version moves together with TargetFramework.
+      - dependency-name: Microsoft.Extensions.*
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    commit-message:
+      prefix: "ci(deps)"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

@@ -8,6 +8,6 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <IsPackable>false</IsPackable>
     <!-- The version of the SCIM Bridge packages, from nuget.org. -->
-    <ScimBridgeVersion>0.0.1</ScimBridgeVersion>
+    <ScimBridgeVersion>0.0.2</ScimBridgeVersion>
   </PropertyGroup>
 </Project>
