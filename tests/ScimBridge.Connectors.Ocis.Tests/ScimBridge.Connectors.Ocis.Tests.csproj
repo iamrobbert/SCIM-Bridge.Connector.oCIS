@@ -4,7 +4,7 @@
     <NoWarn>$(NoWarn);xUnit1051</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="ScimBridge.TestKit" Version="$(ScimBridgeVersion)" />
   </ItemGroup>
   <ItemGroup>
