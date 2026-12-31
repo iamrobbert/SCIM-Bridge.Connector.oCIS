@@ -79,6 +79,10 @@ dotnet test    # the live oCIS tests are skipped unless Ocis__BaseUrl is set
 
 The SCIM Bridge packages come from nuget.org. Their version is `ScimBridgeVersion` in `Directory.Build.props`, and Dependabot opens a pull request when there is a new one.
 
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), such as `fix: handle an empty name`. CI checks the title of a pull request, which becomes the commit on `main`.
+
 ## License
 
 [MIT](LICENSE)
